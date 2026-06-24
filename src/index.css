@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Ramen Estudio — Design Tokens
+   Paleta: tinta negra + crimson neón + cian eléctrico sobre papel manga.
+   ========================================================================== */
+@theme {
+  --color-ink: #0b0b10;
+  --color-ink-soft: #15151d;
+  --color-ink-line: #2a2a35;
+  --color-paper: #f3eee2;
+  --color-paper-soft: #e9e2d2;
+  --color-crimson: #ff1f4d;
+  --color-crimson-soft: #ff5c7a;
+  --color-cyan: #2ee6d6;
+  --color-cyan-soft: #8af5ec;
+
+  --font-display: 'Anton', 'Bebas Neue', sans-serif;
+  --font-label: 'Bebas Neue', sans-serif;
+  --font-jp: 'Noto Sans JP', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Elemento firma: panel manga (borde duro + sombra desplazada)
+   ========================================================================== */
+@layer components {
+  .panel {
+    border: 3px solid var(--color-ink);
+    box-shadow: 7px 7px 0 0 var(--color-ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .panel-light {
+    border: 3px solid var(--color-paper);
+    box-shadow: 7px 7px 0 0 var(--color-paper);
+  }
+
+  .panel-crimson {
+    border: 3px solid var(--color-ink);
+    box-shadow: 7px 7px 0 0 var(--color-crimson);
+  }
+
+  .panel-hover:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 11px 11px 0 0 var(--color-crimson);
+  }
+
+  .panel-press:active {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 0 var(--color-ink);
+  }
+
+  /* Textura halftone: trama de puntos estilo impresión manga */
+  .halftone {
+    background-image: radial-gradient(currentColor 1.4px, transparent 1.6px);
+    background-size: 16px 16px;
+  }
+
+  /* Texto con borde recortado en kanji decorativo */
+  .text-stroke-paper {
+    -webkit-text-stroke: 1.5px var(--color-paper);
+    color: transparent;
+  }
+}
+
+@layer utilities {
+  .text-glow-crimson {
+    text-shadow: 0 0 18px rgba(255, 31, 77, 0.65);
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 18px rgba(46, 230, 214, 0.65);
+  }
+}
